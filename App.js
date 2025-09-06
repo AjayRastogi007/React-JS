@@ -1,22 +1,17 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 
-// A Single Element
-const heading = React.createElement("h1", { id: "heading" }, "Hello World from React");
-// heading --> ReactElement --> object
+// JSX -> is not HTML in JavaScript. It just has XML or HTML like syntax. This is a React element
+const jsxHeading = <h1 className="heading">Hello World from JSX</h1>
 const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(heading);  //here render function convert the javascript object to html
+// root.render(jsxHeading);
 
-// Nested Structure
-const parent =
-    React.createElement(
-        "div", { id: "parent" },
-        React.createElement("div", { id: "child" },
-            [
-                React.createElement("h1", {}, "This is h1 tag"),
-                React.createElement("h2", {}, "This is h2 tag")
-            ] 
-        )
+// React Components
+// 1. Class Based Components (old)
+// 2. Functional Components (new) => A javascript fuction that returns JSX
+const HeadingComponent = () => {
+    return (
+        <h1 className="heading">Functional Component in React</h1>
     );
-root.render(parent);
-
+}
+root.render(<HeadingComponent/>);
